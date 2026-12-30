@@ -1,8 +1,9 @@
 import { TripBuilderWizard } from "@/components/planner/TripBuilderWizard";
 
 export const metadata = {
-  title: "Plan Trip — JD TOURS & TRAVELS",
-  description: "Build a personalised local travel enquiry preview.",
+  title: "JD Journey Studio — JD TOURS & TRAVELS",
+  description:
+    "Customise multi-stop routes, compare sample itineraries, save favourites locally, and preview a structured enquiry.",
 };
 
 interface PageProps {
@@ -14,13 +15,16 @@ export default async function PlanPage({ searchParams }: PageProps) {
 
   return (
     <div className="min-h-screen pb-24 pt-28 sm:pt-32">
-      <div className="mx-auto max-w-4xl px-5 sm:px-8 lg:px-12">
-        <div className="mb-10">
-          <h1 className="text-[clamp(2.6rem,5.5vw,4.4rem)] font-semibold leading-[1.02] tracking-[-0.03em] text-white">
-            Plan your trip
+      <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
+        <div className="mb-10 max-w-2xl">
+          <p className="text-xs font-medium tracking-[0.16em] text-[#c9b89a]">
+            JD JOURNEY STUDIO
+          </p>
+          <h1 className="mt-2 text-[clamp(2.6rem,5.5vw,4.4rem)] font-semibold leading-[1.02] tracking-[-0.03em] text-[#f5f3ee]">
+            Shape your journey
           </h1>
-          <p className="mt-3 text-[17px] text-white/74">
-            A calm, four-step builder to generate your enquiry brief locally.
+          <p className="mt-3 text-[17px] text-[#b8c9cc]/88">
+            Add stops, compare itineraries, save favourites locally, and preview your route.
           </p>
         </div>
 

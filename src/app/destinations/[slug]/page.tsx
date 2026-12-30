@@ -13,6 +13,7 @@ import {
   getDestinationBySlug,
   getRelatedDestinations,
 } from "@/data/destinations";
+import { CinematicItinerary } from "@/components/itinerary/CinematicItinerary";
 
 export function generateStaticParams() {
   return DESTINATIONS.map((d) => ({ slug: d.slug }));
@@ -122,44 +123,12 @@ export default async function DestinationDetailPage({
               </div>
             </div>
 
-            {/* Day-by-Day Sample Itinerary */}
-            <div className="space-y-5">
-              <h2 className="text-3xl font-semibold tracking-[-0.02em] text-white sm:text-4xl">
-                Sample itinerary
-              </h2>
-              <div className="space-y-4">
-                {dest.itinerary.map((day) => (
-                  <div
-                    key={day.day}
-                    className="glass rounded-[24px] p-6 sm:p-7"
-                  >
-                    <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:gap-6">
-                      <span className="inline-flex h-10 w-20 shrink-0 items-center justify-center rounded-full bg-white/14 text-[13px] font-semibold text-sky-200">
-                        Day {day.day}
-                      </span>
-                      <div className="space-y-2">
-                        <h3 className="text-xl font-semibold text-white">
-                          {day.title}
-                        </h3>
-                        <p className="text-[15px] leading-relaxed text-white/75">
-                          {day.summary}
-                        </p>
-                        <div className="flex flex-wrap gap-2 pt-1">
-                          {day.highlights.map((h) => (
-                            <span
-                              key={h}
-                              className="rounded-full bg-white/[0.08] px-3 py-1 text-xs text-white/80"
-                            >
-                              {h}
-                            </span>
-                          ))}
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
+            {/* Cinematic Interactive Day-by-Day Timeline */}
+            <CinematicItinerary
+              destinationName={dest.name}
+              days={dest.itinerary}
+              images={dest.galleryImages}
+            />
 
             {/* Moodboard Gallery */}
             <div className="grid gap-4 sm:grid-cols-3">
