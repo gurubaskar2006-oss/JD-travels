@@ -15,10 +15,10 @@ interface JourneyMapLibreProps {
 }
 
 /**
- * Premium Local-First 3D Satellite Terrain Map Style:
+ * Local-First 3D Satellite Terrain Map Style:
  * 1. Offline Natural Earth GeoJSON landmass & border base (NEVER blanks out!)
- * 2. Real Esri World Imagery satellite tiles (turquoise Maldives atolls, snow Alps, Western Ghats forests!)
- * 3. Real AWS Open Data Terrarium 3D elevation DEM for mountains & valleys
+ * 2. Esri World Imagery satellite tiles (turquoise Maldives atolls, snow Alps, Western Ghats forests)
+ * 3. AWS Open Data Terrarium 3D elevation DEM for mountain relief
  */
 function buildSatelliteTerrainStyle(countriesGeo: unknown): maplibregl.StyleSpecification {
   return {
@@ -50,7 +50,7 @@ function buildSatelliteTerrainStyle(countriesGeo: unknown): maplibregl.StyleSpec
     },
     terrain: {
       source: "terrain-dem",
-      exaggeration: 1.55,
+      exaggeration: 1.5,
     },
     layers: [
       {
@@ -69,7 +69,7 @@ function buildSatelliteTerrainStyle(countriesGeo: unknown): maplibregl.StyleSpec
         type: "line",
         source: "local-countries",
         paint: {
-          "line-color": "rgba(201, 184, 154, 0.5)",
+          "line-color": "rgba(201, 184, 154, 0.55)",
           "line-width": 1.1,
         },
       },
@@ -88,6 +88,11 @@ function buildSatelliteTerrainStyle(countriesGeo: unknown): maplibregl.StyleSpec
   };
 }
 
+/**
+ * Rendered with key={journey.id} by JourneyEngine so every destination switch
+ * mounts a clean, fresh MapLibre instance centered directly on THAT journey's
+ * verified coordinates — eliminating ALL stale async closures & camera drift.
+ */
 export default function JourneyMapLibre({
   journey,
   activeIndex,
@@ -98,7 +103,11 @@ export default function JourneyMapLibre({
   const mapRef = useRef<maplibregl.Map | null>(null);
   const markersRef = useRef<maplibregl.Marker[]>([]);
   const loadedRef = useRef(false);
-  const lastJourneyIdRef = useRef<string>("");
+  const activeIndexRef = useRef(activeIndex);
+  const onSelectStopRef = useRef(onSelectStop);
+
+  activeIndexRef.current = activeIndex;
+  onSelectStopRef.current = onSelectStop;
 
   const countriesGeo = useMemo(() => {
     const topo = countriesAtlas as unknown as Parameters<typeof feature>[0] & {
@@ -107,22 +116,10 @@ export default function JourneyMapLibre({
     return feature(topo, topo.objects.countries);
   }, []);
 
-  const syncMarkersAndRoute = (
-    map: maplibregl.Map,
-    j: JourneyDefinition,
-    stopIdx: number
-  ) => {
-    const fullCoords = j.stops.map((s) => [s.lon, s.lat] as [number, number]);
-    const activeCoords = j.stops
+  const updateRouteAndMarkers = (map: maplibregl.Map, stopIdx: number) => {
+    const activeCoords = journey.stops
       .slice(0, stopIdx + 1)
       .map((s) => [s.lon, s.lat] as [number, number]);
-
-    const fullSrc = map.getSource("journey-route-full") as maplibregl.GeoJSONSource | undefined;
-    fullSrc?.setData({
-      type: "Feature",
-      properties: {},
-      geometry: { type: "LineString", coordinates: fullCoords },
-    });
 
     const activeSrc = map.getSource("journey-route-active") as maplibregl.GeoJSONSource | undefined;
     activeSrc?.setData({
@@ -138,39 +135,29 @@ export default function JourneyMapLibre({
       geometry: { type: "LineString", coordinates: activeCoords },
     });
 
-    // Rebuild crisp stop markers
-    markersRef.current.forEach((m) => m.remove());
-    markersRef.current = j.stops.map((s, idx) => {
-      const el = document.createElement("button");
-      el.type = "button";
+    markersRef.current.forEach((marker, idx) => {
+      const el = marker.getElement();
       const active = idx === stopIdx;
-      el.className =
-        "flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] font-semibold text-[#f5f3ee] shadow-[0_6px_18px_rgba(0,0,0,0.55)] backdrop-blur-md transition-all cursor-pointer";
-      el.style.borderColor = active ? j.accentHex : "rgba(245,243,238,0.65)";
-      el.style.background = active ? "rgba(16,24,32,0.95)" : "rgba(16,24,32,0.78)";
+      el.style.borderColor = active ? journey.accentHex : "rgba(245,243,238,0.65)";
+      el.style.background = active ? "rgba(16,24,32,0.96)" : "rgba(16,24,32,0.78)";
       el.style.transform = active ? "scale(1.14)" : "scale(0.94)";
       el.style.zIndex = active ? "20" : "10";
-      el.innerHTML = `<span style="display:inline-block;width:7px;height:7px;border-radius:999px;background:${
-        active ? j.accentHex : "#f5f3ee"
-      }"></span>${s.day}. ${s.name}`;
-      el.addEventListener("click", () => onSelectStop(idx));
-
-      return new maplibregl.Marker({ element: el, anchor: "bottom" })
-        .setLngLat([s.lon, s.lat])
-        .addTo(map);
     });
   };
 
-  // Initialize MapLibre ONCE
   useEffect(() => {
-    if (!containerRef.current || mapRef.current) return;
+    if (!containerRef.current) return;
+
+    // Fresh bounds directly for THIS journey (never hardcoded South India!)
+    const bounds = new maplibregl.LngLatBounds();
+    journey.stops.forEach((s) => bounds.extend([s.lon, s.lat]));
 
     const map = new maplibregl.Map({
       container: containerRef.current,
       style: buildSatelliteTerrainStyle(countriesGeo),
       center: journey.overviewCenter,
       zoom: journey.overviewZoom,
-      pitch: 56,
+      pitch: 54,
       bearing: 0,
       maxPitch: 75,
       attributionControl: false,
@@ -182,13 +169,22 @@ export default function JourneyMapLibre({
       "top-right"
     );
 
+    // Cancel stale unmount cleanly
+    let disposed = false;
+
     map.on("load", () => {
+      if (disposed) return;
       loadedRef.current = true;
-      lastJourneyIdRef.current = journey.id;
+
+      const fullCoords = journey.stops.map((s) => [s.lon, s.lat] as [number, number]);
 
       map.addSource("journey-route-full", {
         type: "geojson",
-        data: { type: "Feature", properties: {}, geometry: { type: "LineString", coordinates: [] } },
+        data: {
+          type: "Feature",
+          properties: {},
+          geometry: { type: "LineString", coordinates: fullCoords },
+        },
       });
       map.addLayer({
         id: "journey-route-full-line",
@@ -197,16 +193,19 @@ export default function JourneyMapLibre({
         layout: { "line-join": "round", "line-cap": "round" },
         paint: {
           "line-color": "#f5f3ee",
-          "line-width": 2.5,
+          "line-width": 2.4,
           "line-dasharray": [2, 2.5],
           "line-opacity": 0.55,
         },
       });
 
-      // Soft outer glow layer for luminous cinematic route progression
       map.addSource("journey-route-glow", {
         type: "geojson",
-        data: { type: "Feature", properties: {}, geometry: { type: "LineString", coordinates: [] } },
+        data: {
+          type: "Feature",
+          properties: {},
+          geometry: { type: "LineString", coordinates: fullCoords.slice(0, 1) },
+        },
       });
       map.addLayer({
         id: "journey-route-glow-line",
@@ -214,16 +213,20 @@ export default function JourneyMapLibre({
         source: "journey-route-glow",
         layout: { "line-join": "round", "line-cap": "round" },
         paint: {
-          "line-color": "#c9b89a",
+          "line-color": journey.accentHex,
           "line-width": 11,
           "line-blur": 6,
-          "line-opacity": 0.55,
+          "line-opacity": 0.58,
         },
       });
 
       map.addSource("journey-route-active", {
         type: "geojson",
-        data: { type: "Feature", properties: {}, geometry: { type: "LineString", coordinates: [] } },
+        data: {
+          type: "Feature",
+          properties: {},
+          geometry: { type: "LineString", coordinates: fullCoords.slice(0, 1) },
+        },
       });
       map.addLayer({
         id: "journey-route-active-line",
@@ -237,13 +240,37 @@ export default function JourneyMapLibre({
         },
       });
 
-      syncMarkersAndRoute(map, journey, activeIndex);
+      markersRef.current = journey.stops.map((s, idx) => {
+        const el = document.createElement("button");
+        el.type = "button";
+        el.className =
+          "flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] font-semibold text-[#f5f3ee] shadow-[0_6px_18px_rgba(0,0,0,0.55)] backdrop-blur-md transition-all cursor-pointer";
+        el.innerHTML = `<span style="display:inline-block;width:7px;height:7px;border-radius:999px;background:${journey.accentHex}"></span>${s.day}. ${s.name}`;
+        el.addEventListener("click", () => onSelectStopRef.current(idx));
+
+        return new maplibregl.Marker({ element: el, anchor: "bottom" })
+          .setLngLat([s.lon, s.lat])
+          .addTo(map);
+      });
+
+      updateRouteAndMarkers(map, activeIndexRef.current);
+
+      // Fit cleanly to THIS journey's exact route bounds
+      map.fitBounds(bounds, {
+        padding: 72,
+        maxZoom: Math.min(journey.overviewZoom + 0.9, 11.8),
+        pitch: 54,
+        duration: 0,
+      });
     });
 
-    const ro = new ResizeObserver(() => map.resize());
+    const ro = new ResizeObserver(() => {
+      if (!disposed) map.resize();
+    });
     ro.observe(containerRef.current);
 
     return () => {
+      disposed = true;
       ro.disconnect();
       markersRef.current.forEach((m) => m.remove());
       markersRef.current = [];
@@ -251,38 +278,15 @@ export default function JourneyMapLibre({
       mapRef.current = null;
       loadedRef.current = false;
     };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [journey, countriesGeo]);
 
-  // GUARANTEED SINGLE-SOURCE-OF-TRUTH CAMERA + ROUTE SYNC
+  // Fly smoothly between stops INSIDE this single mounted journey
   useEffect(() => {
     const map = mapRef.current;
     if (!map || !loadedRef.current) return;
 
-    // Cancel any stale flight immediately so Maldives NEVER stays on South India!
     map.stop();
-    syncMarkersAndRoute(map, journey, activeIndex);
-
-    const isNewJourney = lastJourneyIdRef.current !== journey.id;
-    lastJourneyIdRef.current = journey.id;
-
-    // Update luminous glow accent per destination atmosphere
-    if (map.getLayer("journey-route-glow-line")) {
-      map.setPaintProperty("journey-route-glow-line", "line-color", journey.accentHex);
-    }
-
-    if (isNewJourney && !isPlaying) {
-      // Fit the entire new journey region cleanly and IMMEDIATELY center on it!
-      const bounds = new maplibregl.LngLatBounds();
-      journey.stops.forEach((s) => bounds.extend([s.lon, s.lat]));
-      map.fitBounds(bounds, {
-        padding: { top: 70, bottom: 70, left: 70, right: 70 },
-        maxZoom: Math.min(journey.overviewZoom + 0.8, 11.5),
-        pitch: 56,
-        duration: 1200,
-      });
-      return;
-    }
+    updateRouteAndMarkers(map, activeIndex);
 
     const stop = journey.stops[activeIndex] ?? journey.stops[0];
     map.flyTo({
@@ -290,17 +294,22 @@ export default function JourneyMapLibre({
       zoom: stop.zoom,
       pitch: Math.max(stop.pitch, 52),
       bearing: stop.bearing,
-      duration: 1650,
+      duration: isPlaying ? 2000 : 1300,
       essential: true,
     });
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [journey.id, activeIndex, isPlaying]);
+  }, [activeIndex, isPlaying]);
 
   return (
-    <div className="relative h-full w-full bg-[#0b1e26]">
+    <div
+      className="relative h-full w-full bg-[#0b1e26]"
+      data-journey-id={journey.id}
+      data-center-lng={journey.overviewCenter[0]}
+      data-center-lat={journey.overviewCenter[1]}
+    >
       <div ref={containerRef} className="h-full w-full" />
       <div className="pointer-events-none absolute bottom-2 right-2 rounded bg-[#101820]/75 px-2.5 py-0.5 text-[9.5px] text-[#b8c9cc]/90 backdrop-blur-sm">
-        Esri Satellite · AWS 3D Terrain DEM · Natural Earth Base
+        Esri Satellite · AWS 3D DEM · Natural Earth Base
       </div>
     </div>
   );
