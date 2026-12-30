@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import dynamic from "next/dynamic";
+import Image from "next/image";
 import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import {
@@ -9,11 +10,13 @@ import {
   ArrowRight,
   ArrowUpRight,
   Compass,
+  Map as MapIcon,
   Maximize2,
   Minimize2,
   Pause,
   Play,
   RotateCcw,
+  Sparkles,
 } from "lucide-react";
 import {
   JOURNEYS,
@@ -25,8 +28,8 @@ import { cn } from "@/lib/cn";
 const JourneyMapLibre = dynamic(() => import("./JourneyMapLibre"), {
   ssr: false,
   loading: () => (
-    <div className="flex h-full w-full items-center justify-center bg-[#0e222b] text-sm text-[#b8c9cc]">
-      Loading geographic map…
+    <div className="flex h-full w-full items-center justify-center bg-[#0b1e26] text-sm text-[#b8c9cc]">
+      Loading 3D satellite terrain…
     </div>
   ),
 });
@@ -36,6 +39,8 @@ const REGIONS: Array<{ id: JourneyRegion; label: string }> = [
   { id: "india", label: "India" },
   { id: "international", label: "International" },
 ];
+
+type ViewMode = "map" | "immersive";
 
 interface JourneyEngineProps {
   initialJourneyId?: string;
@@ -53,8 +58,20 @@ export function JourneyEngine({
   const [region, setRegion] = useState<JourneyRegion>(initialJourney.region);
   const [journeyId, setJourneyId] = useState<string>(initialJourney.id);
   const [activeIndex, setActiveIndex] = useState(0);
+  const [viewMode, setViewMode] = useState<ViewMode>("map");
   const [isPlaying, setIsPlaying] = useState(false);
   const [isFullscreen, setIsFullscreen] = useState(false);
+
+  // Sync cleanly if route param changes
+  useEffect(() => {
+    const found = JOURNEYS.find((j) => j.id === initialJourneyId);
+    if (found) {
+      setRegion(found.region);
+      setJourneyId(found.id);
+      setActiveIndex(0);
+      setIsPlaying(false);
+    }
+  }, [initialJourneyId]);
 
   const regionJourneys = JOURNEYS.filter((j) => j.region === region);
   const journey: JourneyDefinition =
@@ -72,7 +89,10 @@ export function JourneyEngine({
   };
 
   const selectJourney = (id: string) => {
-    setJourneyId(id);
+    const found = JOURNEYS.find((j) => j.id === id);
+    if (!found) return;
+    setRegion(found.region);
+    setJourneyId(found.id);
     setActiveIndex(0);
     setIsPlaying(false);
   };
@@ -114,12 +134,12 @@ export function JourneyEngine({
       id="journey-mode"
       aria-label="JD Journey Explorer"
       className={cn(
-        "relative scroll-mt-24 overflow-hidden",
-        compact ? "py-20 sm:py-28" : "pb-24 pt-28 sm:pt-32"
+        "relative scroll-mt-28 overflow-hidden",
+        compact ? "py-24 sm:py-28" : "pb-24 pt-32 sm:pt-36"
       )}
     >
       <div className="mx-auto max-w-[1520px] px-5 sm:px-8 lg:px-12">
-        {/* Dynamic Header */}
+        {/* Header & Playback Controls */}
         <div className="flex flex-col items-start justify-between gap-5 lg:flex-row lg:items-end">
           <div>
             <p className="inline-flex items-center gap-2 text-xs font-medium tracking-[0.16em] text-[#c9b89a]">
@@ -130,11 +150,41 @@ export function JourneyEngine({
               {journey.name} · {journey.durationLabel}
             </h2>
             <p className="mt-2 text-[16px] text-[#b8c9cc]/88">
-              Choose any region and destination to fly through its geographic itinerary.
+              Switch between 3D satellite terrain and destination-specific cinematic staging.
             </p>
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
+            {/* Distinct Mode Switcher */}
+            <div className="glass mr-1 inline-flex rounded-full p-1">
+              <button
+                type="button"
+                onClick={() => setViewMode("map")}
+                className={cn(
+                  "inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold transition-all",
+                  viewMode === "map"
+                    ? "bg-[#f5f3ee] text-[#101820]"
+                    : "text-[#f5f3ee]/78 hover:bg-white/12"
+                )}
+              >
+                <MapIcon className="h-3.5 w-3.5" />
+                3D Map
+              </button>
+              <button
+                type="button"
+                onClick={() => setViewMode("immersive")}
+                className={cn(
+                  "inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold transition-all",
+                  viewMode === "immersive"
+                    ? "bg-[#c9b89a] text-[#101820]"
+                    : "text-[#f5f3ee]/78 hover:bg-white/12"
+                )}
+              >
+                <Sparkles className="h-3.5 w-3.5" />
+                Immersive
+              </button>
+            </div>
+
             <button
               type="button"
               onClick={() => handleSelectStop(Math.max(0, activeIndex - 1))}
@@ -155,7 +205,7 @@ export function JourneyEngine({
               className="glass-btn-primary inline-flex h-10 items-center gap-2 rounded-full px-5 text-[13.5px] font-semibold"
             >
               {isPlaying ? <Pause className="h-3.5 w-3.5" /> : <Play className="h-3.5 w-3.5" />}
-              {isPlaying ? "Pause" : "Play Journey"}
+              {isPlaying ? "Pause" : "Play"}
             </button>
             <button
               type="button"
@@ -179,7 +229,7 @@ export function JourneyEngine({
             <button
               type="button"
               onClick={toggleFullscreen}
-              aria-label="Toggle fullscreen map"
+              aria-label="Toggle fullscreen"
               className="glass-btn hidden h-10 w-10 items-center justify-center rounded-full sm:flex"
             >
               {isFullscreen ? <Minimize2 className="h-4 w-4" /> : <Maximize2 className="h-4 w-4" />}
@@ -187,7 +237,7 @@ export function JourneyEngine({
           </div>
         </div>
 
-        {/* Region + Journey Selector Bar */}
+        {/* Region + Journey Selector Bar (well below floating header) */}
         <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div className="glass inline-flex w-fit gap-1 rounded-full p-1">
             {REGIONS.map((r) => (
@@ -226,28 +276,73 @@ export function JourneyEngine({
           </div>
         </div>
 
-        {/* Map Stage */}
+        {/* Dual-Mode Stage */}
         <div
           ref={stageRef}
           className="glass relative isolate mt-5 h-[430px] w-full overflow-hidden rounded-[30px] sm:h-[540px] lg:h-[600px]"
         >
-          <JourneyMapLibre
-            journey={journey}
-            activeIndex={activeIndex}
-            onSelectStop={handleSelectStop}
-          />
+          {/* Mode A: Real 3D Satellite Terrain Map (kept mounted so camera state persists) */}
+          <div
+            className={cn(
+              "absolute inset-0 transition-opacity duration-500",
+              viewMode === "map" ? "z-10 opacity-100" : "pointer-events-none z-0 opacity-0"
+            )}
+          >
+            <JourneyMapLibre
+              journey={journey}
+              activeIndex={activeIndex}
+              isPlaying={isPlaying}
+              onSelectStop={handleSelectStop}
+            />
+          </div>
 
-          {/* Compact Desktop Floating Glass Stop Info */}
+          {/* Mode B: Destination-Specific Immersive Cinematic Stage */}
+          <div
+            className={cn(
+              "absolute inset-0 transition-opacity duration-500",
+              viewMode === "immersive" ? "z-10 opacity-100" : "pointer-events-none z-0 opacity-0"
+            )}
+          >
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={`${journey.id}-${stop.id}`}
+                initial={{ opacity: 0.2, scale: 1.06 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={{ opacity: 0.15 }}
+                transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
+                className="relative h-full w-full"
+              >
+                <Image
+                  src={stop.image}
+                  alt={`${stop.name} — ${journey.name}`}
+                  fill
+                  sizes="100vw"
+                  className="object-cover animate-ken-burns"
+                />
+                <div
+                  className="absolute inset-0"
+                  style={{
+                    background: `radial-gradient(65% 55% at 70% 30%, ${journey.accentHex}38, transparent 70%), linear-gradient(180deg, rgba(16,24,32,0.22) 0%, rgba(16,24,32,0.72) 100%)`,
+                  }}
+                />
+                <div className="pointer-events-none absolute right-5 top-5 rounded-full bg-[#101820]/70 px-3.5 py-1 text-[10.5px] font-medium text-[#c9b89a] backdrop-blur-md">
+                  Cinematic Photographic View · Day {stop.day}
+                </div>
+              </motion.div>
+            </AnimatePresence>
+          </div>
+
+          {/* Compact Desktop Floating Glass Stop Card */}
           <AnimatePresence mode="wait">
             <motion.div
-              key={`${journey.id}-${stop.id}`}
+              key={`info-${journey.id}-${stop.id}`}
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: 8 }}
               transition={{ duration: 0.28 }}
-              className="glass-strong glass-forest absolute bottom-4 left-4 hidden w-[340px] rounded-[24px] p-5 lg:block"
+              className="glass-strong absolute bottom-4 left-4 z-20 hidden w-[340px] rounded-[24px] p-5 lg:block"
             >
-              <p className="text-[11px] font-semibold text-[#c9b89a]">
+              <p className="text-[11px] font-semibold" style={{ color: journey.accentHex }}>
                 Day {stop.day} · {stop.name} · {stop.area}
               </p>
               <h3 className="mt-1 text-xl font-semibold text-[#f5f3ee]">{stop.title}</h3>
@@ -276,9 +371,9 @@ export function JourneyEngine({
           </AnimatePresence>
         </div>
 
-        {/* Mobile/Tablet Clean Stop Panel BELOW the Map */}
-        <div className="glass-strong glass-forest mt-4 rounded-[24px] p-5 lg:hidden">
-          <p className="text-xs font-semibold text-[#c9b89a]">
+        {/* Mobile/Tablet Clean Stop Panel BELOW the Stage */}
+        <div className="glass-strong mt-4 rounded-[24px] p-5 lg:hidden">
+          <p className="text-xs font-semibold" style={{ color: journey.accentHex }}>
             Day {stop.day} · {stop.name} · {stop.area}
           </p>
           <h3 className="mt-1 text-xl font-semibold text-[#f5f3ee]">{stop.title}</h3>
@@ -314,7 +409,7 @@ export function JourneyEngine({
             ))}
           </div>
           <p className="text-center text-[11px] text-[#b8c9cc]/68">
-            Illustrative {journey.name} route using Natural Earth local base + OpenStreetMap tiles.
+            Illustrative {journey.name} route • Satellite imagery with 3D elevation DEM (Map View) &amp; photographic staging (Immersive View).
           </p>
         </div>
       </div>
