@@ -1,6 +1,6 @@
 import { CinematicHero } from "@/components/hero/CinematicHero";
 import { SouthIndiaShowcase } from "@/components/sections/SouthIndiaShowcase";
-import { KeralaJourneyMode } from "@/components/journey/KeralaJourneyMode";
+import { JourneyEngine } from "@/components/journey/JourneyEngine";
 import { InteractiveGlobeSection } from "@/components/globe/InteractiveGlobeSection";
 import { ExperienceDiscovery } from "@/components/sections/ExperienceDiscovery";
 import { ExploreIndiaEditorial } from "@/components/sections/ExploreIndiaEditorial";
@@ -14,7 +14,7 @@ export default function HomePage() {
     <>
       <CinematicHero />
       <SouthIndiaShowcase />
-      <KeralaJourneyMode compact />
+      <JourneyEngine compact />
       <InteractiveGlobeSection />
       <ExperienceDiscovery />
       <ExploreIndiaEditorial />

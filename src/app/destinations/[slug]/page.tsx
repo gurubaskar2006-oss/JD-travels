@@ -15,6 +15,7 @@ import {
 } from "@/data/destinations";
 import { CinematicItinerary } from "@/components/itinerary/CinematicItinerary";
 import { SOUTH_INDIA_CULTURE } from "@/data/cultureStories";
+import { getJourneyForDestination } from "@/data/journeys";
 
 export function generateStaticParams() {
   return DESTINATIONS.map((d) => ({ slug: d.slug }));
@@ -45,6 +46,7 @@ export default async function DestinationDetailPage({
 
   const related = getRelatedDestinations(dest, 3);
   const culture = SOUTH_INDIA_CULTURE[dest.stateOrCountry];
+  const matchedJourney = getJourneyForDestination(dest.slug);
 
   return (
     <article className="min-h-screen">
@@ -218,15 +220,21 @@ export default async function DestinationDetailPage({
 
               <div className="space-y-2.5 pt-2">
                 <Link
-                  href={`/plan?destination=${dest.slug}`}
+                  href={`/journeys/${matchedJourney.id}`}
                   className="glass-btn-primary flex w-full items-center justify-center gap-2 rounded-full px-6 py-3.5 text-[15px] font-semibold"
                 >
-                  Plan this trip
+                  Explore {matchedJourney.name} Journey
                   <ArrowUpRight className="h-4 w-4" />
                 </Link>
                 <Link
-                  href="/#globe"
+                  href={`/plan?destination=${dest.slug}`}
                   className="glass-btn flex w-full items-center justify-center rounded-full px-6 py-3 text-[14px] font-medium text-white"
+                >
+                  Open in JD Journey Studio
+                </Link>
+                <Link
+                  href="/#globe"
+                  className="glass-btn flex w-full items-center justify-center rounded-full px-6 py-2.5 text-[13px] font-medium text-[#b8c9cc]"
                 >
                   View on 3D Globe
                 </Link>
