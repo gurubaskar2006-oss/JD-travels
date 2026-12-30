@@ -1,0 +1,272 @@
+{
+  "alleppey": {
+    "slug": "alleppey",
+    "src": "/images/destinations/alleppey.jpg",
+    "source": "Wikimedia Commons",
+    "title": "Houseboat on Alleppey backwaters (Kerala, India 2023) (52703799657).jpg",
+    "artist": "Paul Arps from The Netherlands",
+    "license": "CC BY 2.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Houseboat_on_Alleppey_backwaters_(Kerala,_India_2023)_(52703799657).jpg"
+  },
+  "ooty": {
+    "slug": "ooty",
+    "src": "/images/destinations/ooty.jpg",
+    "source": "Wikimedia Commons",
+    "title": "Nilgiri_Hills_from_Bandipur.jpg",
+    "artist": "Wikimedia Commons contributor (via Wikipedia)",
+    "license": "CC / Open License",
+    "sourceUrl": "https://en.wikipedia.org/wiki/Nilgiri_Mountains"
+  },
+  "rameswaram": {
+    "slug": "rameswaram",
+    "src": "/images/destinations/rameswaram.jpg",
+    "source": "Wikimedia Commons",
+    "title": "Ramanathaswamy Temple Shore 05.jpg",
+    "artist": "M.Mutta",
+    "license": "CC BY-SA 3.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ramanathaswamy_Temple_Shore_05.jpg"
+  },
+  "kanyakumari": {
+    "slug": "kanyakumari",
+    "src": "/images/destinations/kanyakumari.jpg",
+    "source": "Wikimedia Commons",
+    "title": "Kanyakumari magical sunset.jpg",
+    "artist": "THARAK C S",
+    "license": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kanyakumari_magical_sunset.jpg"
+  },
+  "coorg": {
+    "slug": "coorg",
+    "src": "/images/destinations/coorg.jpg",
+    "source": "Wikimedia Commons",
+    "title": "Street views from Coorg (Kodagu) district - vrvkbgmtmk1024 (12).jpg",
+    "artist": "Vinayaraj",
+    "license": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Street_views_from_Coorg_(Kodagu)_district_-_vrvkbgmtmk1024_(12).jpg"
+  },
+  "mysore": {
+    "slug": "mysore",
+    "src": "/images/destinations/mysore.jpg",
+    "source": "Wikimedia Commons",
+    "title": "Mysore palace at night 01.jpg",
+    "artist": "Pinakpani",
+    "license": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mysore_palace_at_night_01.jpg"
+  },
+  "hampi": {
+    "slug": "hampi",
+    "src": "/images/destinations/hampi.jpg",
+    "source": "Wikimedia Commons",
+    "title": "Stone chariot in Hampi,Karnataka,India July2019 DSC 7847.jpg",
+    "artist": "Rohan sangodkar",
+    "license": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Stone_chariot_in_Hampi,Karnataka,India_July2019_DSC_7847.jpg"
+  },
+  "puducherry": {
+    "slug": "puducherry",
+    "src": "/images/destinations/puducherry.jpg",
+    "source": "Wikimedia Commons",
+    "title": "French colony in india.jpg",
+    "artist": "Tej2306",
+    "license": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:French_colony_in_india.jpg"
+  },
+  "kashmir": {
+    "slug": "kashmir",
+    "src": "/images/destinations/kashmir.jpg",
+    "source": "Wikimedia Commons",
+    "title": "Dal Lake Hazratbal Srinagar.jpg",
+    "artist": "Suhail Skindar Sofi",
+    "license": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Dal_Lake_Hazratbal_Srinagar.jpg"
+  },
+  "ladakh": {
+    "slug": "ladakh",
+    "src": "/images/destinations/ladakh.jpg",
+    "source": "Wikimedia Commons",
+    "title": "Blue Pangong lake ladakh.jpg",
+    "artist": "Harsh243919",
+    "license": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Blue_Pangong_lake_ladakh.jpg"
+  },
+  "himachal": {
+    "slug": "himachal",
+    "src": "/images/destinations/himachal.jpg",
+    "source": "Wikimedia Commons",
+    "title": "Key Monastery - Spiti -Himachal Pradesh MG 6796.jpg",
+    "artist": "Prasad Gaude",
+    "license": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Key_Monastery_-_Spiti_-Himachal_Pradesh_MG_6796.jpg"
+  },
+  "andaman": {
+    "slug": "andaman",
+    "src": "/images/destinations/andaman.jpg",
+    "source": "Wikimedia Commons",
+    "title": "View of Radhanagar Beach, Havelock, Andaman, India.jpg",
+    "artist": "Avijitchatterjee",
+    "license": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:View_of_Radhanagar_Beach,_Havelock,_Andaman,_India.jpg"
+  },
+  "singapore": {
+    "slug": "singapore",
+    "src": "/images/destinations/singapore.jpg",
+    "source": "Wikimedia Commons",
+    "title": "Skylines of the Central Business District, Singapore at dusk.jpg",
+    "artist": "Basile Morin",
+    "license": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Skylines_of_the_Central_Business_District,_Singapore_at_dusk.jpg"
+  },
+  "switzerland": {
+    "slug": "switzerland",
+    "src": "/images/destinations/switzerland.jpg",
+    "source": "Wikimedia Commons",
+    "title": "Paragliding Interlaken - Switzerland (Unsplash).jpg",
+    "artist": "Tran Mau Tri Tam tranmautritam",
+    "license": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Paragliding_Interlaken_-_Switzerland_(Unsplash).jpg"
+  },
+  "munnar": {
+    "slug": "munnar",
+    "src": "/images/destinations/munnar.jpg",
+    "source": "Wikimedia Commons",
+    "title": "Munnar tea garden Nov-2026 1.jpg",
+    "artist": "Joydeep Chakraborty",
+    "license": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Munnar_tea_garden_Nov-2026_1.jpg"
+  },
+  "hyderabad": {
+    "slug": "hyderabad",
+    "src": "/images/destinations/hyderabad.jpg",
+    "source": "Wikimedia Commons",
+    "title": "Golconda Fort and Hyderabad city.jpg",
+    "artist": "iMahesh",
+    "license": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Golconda_Fort_and_Hyderabad_city.jpg"
+  },
+  "northeast": {
+    "slug": "northeast",
+    "src": "/images/destinations/northeast.jpg",
+    "source": "Wikimedia Commons",
+    "title": "Tawang Monastery (Tibetan Buddhist).jpg",
+    "artist": "Vikramjit Kakati",
+    "license": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tawang_Monastery_(Tibetan_Buddhist).jpg"
+  },
+  "uttarakhand": {
+    "slug": "uttarakhand",
+    "src": "/images/destinations/uttarakhand.jpg",
+    "source": "Wikimedia Commons",
+    "title": "Valley of flowers (30405510218).jpg",
+    "artist": "Belur Ashok from Secunderabad, India",
+    "license": "CC BY 2.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Valley_of_flowers_(30405510218).jpg"
+  },
+  "maldives": {
+    "slug": "maldives",
+    "src": "/images/destinations/maldives.jpg",
+    "source": "Wikimedia Commons",
+    "title": "New Lagoon Swimming Club fun run in Maldives (78).jpg",
+    "artist": "The President's Office, Maldives",
+    "license": "CC BY 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:New_Lagoon_Swimming_Club_fun_run_in_Maldives_(78).jpg"
+  },
+  "dubai": {
+    "slug": "dubai",
+    "src": "/images/destinations/dubai.jpg",
+    "source": "Wikimedia Commons",
+    "title": "Burj Khalifa Dubai UAE (14159904937).jpg",
+    "artist": "Gary Bembridge from London, UK",
+    "license": "CC BY 2.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Burj_Khalifa_Dubai_UAE_(14159904937).jpg"
+  },
+  "bali": {
+    "slug": "bali",
+    "src": "/images/destinations/bali.jpg",
+    "source": "Wikimedia Commons",
+    "title": "Rice terraces, Ubud, Bali.jpg",
+    "artist": "Vyacheslav Argenberg",
+    "license": "CC BY 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Rice_terraces,_Ubud,_Bali.jpg"
+  },
+  "sri-lanka": {
+    "slug": "sri-lanka",
+    "src": "/images/destinations/sri-lanka.jpg",
+    "source": "Wikimedia Commons",
+    "title": "Sigiriya Sri Lanka 003.jpg",
+    "artist": "Himalamarasinghe",
+    "license": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sigiriya_Sri_Lanka_003.jpg"
+  },
+  "kodaikanal": {
+    "slug": "kodaikanal",
+    "src": "/images/destinations/kodaikanal.jpg",
+    "source": "Wikimedia Commons",
+    "title": "Boating_in_Kodaikanal_Lake_with_Mist.jpg",
+    "artist": "Wikimedia Commons contributor (via Wikipedia)",
+    "license": "CC / Open License",
+    "sourceUrl": "https://en.wikipedia.org/wiki/Kodaikanal"
+  },
+  "araku-valley": {
+    "slug": "araku-valley",
+    "src": "/images/destinations/araku-valley.jpg",
+    "source": "Wikimedia Commons",
+    "title": "Araku-valley.jpg",
+    "artist": "Wikimedia Commons contributor (via Wikipedia)",
+    "license": "CC / Open License",
+    "sourceUrl": "https://en.wikipedia.org/wiki/Araku_Valley"
+  },
+  "rajasthan": {
+    "slug": "rajasthan",
+    "src": "/images/destinations/rajasthan.jpg",
+    "source": "Wikimedia Commons",
+    "title": "East_facade_Hawa_Mahal_Jaipur_from_ground_level_(July_2022)_-_img_01.jpg",
+    "artist": "Wikimedia Commons contributor (via Wikipedia)",
+    "license": "CC / Open License",
+    "sourceUrl": "https://en.wikipedia.org/wiki/Hawa_Mahal"
+  },
+  "goa": {
+    "slug": "goa",
+    "src": "/images/destinations/goa.jpg",
+    "source": "Wikimedia Commons",
+    "title": "Palolem_Beach,_South_Goa.jpg",
+    "artist": "Wikimedia Commons contributor (via Wikipedia)",
+    "license": "CC / Open License",
+    "sourceUrl": "https://en.wikipedia.org/wiki/Palolem_Beach"
+  },
+  "thailand": {
+    "slug": "thailand",
+    "src": "/images/destinations/thailand.jpg",
+    "source": "Wikimedia Commons",
+    "title": "Long Tail boat Phi Phi Don 02.jpg",
+    "artist": "This photo was taken by Anton Zelenov.\nPlease credit this with : Photo : Anton Zelenov in the immediate vicinity of the ",
+    "license": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Long_Tail_boat_Phi_Phi_Don_02.jpg"
+  },
+  "malaysia": {
+    "slug": "malaysia",
+    "src": "/images/destinations/malaysia.jpg",
+    "source": "Wikimedia Commons",
+    "title": "Kuala Lumpur, Malaysia, Petronas Towers in fog.jpg",
+    "artist": "Vyacheslav Argenberg",
+    "license": "CC BY 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kuala_Lumpur,_Malaysia,_Petronas_Towers_in_fog.jpg"
+  },
+  "europe": {
+    "slug": "europe",
+    "src": "/images/destinations/europe.jpg",
+    "source": "Wikimedia Commons",
+    "title": "Positano_Sunset.JPG",
+    "artist": "Wikimedia Commons contributor (via Wikipedia)",
+    "license": "CC / Open License",
+    "sourceUrl": "https://en.wikipedia.org/wiki/Positano"
+  },
+  "madurai": {
+    "slug": "madurai",
+    "src": "/images/destinations/madurai.jpg",
+    "source": "Wikimedia Commons",
+    "title": "An_aerial_view_of_Madurai_city_from_atop_of_Meenakshi_Amman_temple.jpg",
+    "artist": "Wikimedia Commons contributor (via Wikipedia)",
+    "license": "CC / Open License",
+    "sourceUrl": "https://en.wikipedia.org/wiki/Meenakshi_Temple"
+  }
+}
