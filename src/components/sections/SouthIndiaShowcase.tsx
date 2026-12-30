@@ -32,7 +32,7 @@ export function SouthIndiaShowcase() {
     <section
       id="south-india"
       aria-label="South India"
-      className="relative overflow-hidden py-24 sm:py-32"
+      className="relative scroll-mt-24 overflow-hidden py-24 sm:py-32"
     >
       {/* Forest-petrol atmospheric glow matching Kerala & Western Ghats */}
       <div

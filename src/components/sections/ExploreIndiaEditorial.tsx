@@ -47,7 +47,7 @@ export function ExploreIndiaEditorial() {
       id="explore-india"
       ref={sectionRef}
       aria-label="Across India"
-      className="relative overflow-hidden py-24 sm:py-32"
+      className="relative scroll-mt-24 overflow-hidden py-24 sm:py-32"
     >
       {/* Warm sandstone-champagne ambient wash */}
       <div

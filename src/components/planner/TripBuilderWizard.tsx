@@ -5,10 +5,12 @@ import {
   Bookmark,
   Check,
   Clipboard,
+  FileDown,
   GitCompare,
   Plus,
   Trash2,
 } from "lucide-react";
+import { generateJourneyBrochurePDF } from "@/lib/brochurePdf";
 import {
   DESTINATIONS,
   TRAVEL_TYPES,
@@ -352,16 +354,36 @@ export function TripBuilderWizard({
             </div>
 
             <div className="mt-6 space-y-2.5 border-t border-white/14 pt-5">
-              <div className="flex items-center justify-between">
-                <span className="text-xs text-[#b8c9cc]">Structured Enquiry Preview</span>
-                <button
-                  type="button"
-                  onClick={handleCopy}
-                  className="glass-btn inline-flex items-center gap-1.5 rounded-full px-3.5 py-1 text-xs font-medium"
-                >
-                  <Clipboard className="h-3.5 w-3.5" />
-                  {copied ? "Copied" : "Copy"}
-                </button>
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-xs text-[#b8c9cc]">Brochure &amp; Enquiry</span>
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() =>
+                      generateJourneyBrochurePDF({
+                        referenceCode: refCode,
+                        routeNames: selectedDestinations.map((d) => d.name),
+                        days,
+                        travellers,
+                        stayCategory: stay,
+                        styles,
+                        notes,
+                      })
+                    }
+                    className="glass-btn-primary inline-flex items-center gap-1.5 rounded-full px-3.5 py-1 text-xs font-semibold"
+                  >
+                    <FileDown className="h-3.5 w-3.5" />
+                    PDF Brochure
+                  </button>
+                  <button
+                    type="button"
+                    onClick={handleCopy}
+                    className="glass-btn inline-flex items-center gap-1.5 rounded-full px-3.5 py-1 text-xs font-medium"
+                  >
+                    <Clipboard className="h-3.5 w-3.5" />
+                    {copied ? "Copied" : "Copy"}
+                  </button>
+                </div>
               </div>
               <pre className="overflow-x-auto rounded-2xl bg-[#101820]/80 p-4 text-[11.5px] leading-relaxed text-[#b8c9cc]">
                 {summary}

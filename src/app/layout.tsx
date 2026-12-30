@@ -2,8 +2,10 @@ import type { Metadata, Viewport } from "next";
 import { Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import { SmoothScrollProvider } from "@/components/layout/SmoothScrollProvider";
+import { LanguageProvider } from "@/context/LanguageContext";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
+import { JDConcierge } from "@/components/concierge/JDConcierge";
 
 const jakarta = Plus_Jakarta_Sans({
   variable: "--font-jakarta",
@@ -31,11 +33,14 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${jakarta.variable} dark`}>
       <body className="min-h-screen font-sans text-pearl antialiased">
-        <SmoothScrollProvider>
-          <Navbar />
-          <main className="relative flex min-h-screen flex-col">{children}</main>
-          <Footer />
-        </SmoothScrollProvider>
+        <LanguageProvider>
+          <SmoothScrollProvider>
+            <Navbar />
+            <main className="relative flex min-h-screen flex-col">{children}</main>
+            <Footer />
+            <JDConcierge />
+          </SmoothScrollProvider>
+        </LanguageProvider>
       </body>
     </html>
   );

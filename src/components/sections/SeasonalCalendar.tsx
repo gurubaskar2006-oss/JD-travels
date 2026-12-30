@@ -23,7 +23,7 @@ export function SeasonalCalendar() {
     <section
       id="seasons"
       aria-label="Interactive seasonal travel calendar"
-      className="relative overflow-hidden py-20 sm:py-28"
+      className="relative scroll-mt-24 overflow-hidden py-20 sm:py-28"
     >
       <div className="mx-auto max-w-[1520px] px-5 sm:px-8 lg:px-12">
         <div className="flex flex-col items-start justify-between gap-5 lg:flex-row lg:items-end">

@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import { JDLogo } from "@/components/brand/JDLogo";
+import { useLanguage } from "@/context/LanguageContext";
 import { cn } from "@/lib/cn";
 
 const NAV_LINKS = [
@@ -20,6 +21,7 @@ const NAV_LINKS = [
 
 export function Navbar() {
   const pathname = usePathname();
+  const { locale, setLocale, t } = useLanguage();
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [activeId, setActiveId] = useState("home");
@@ -128,13 +130,27 @@ export function Navbar() {
             })}
           </nav>
 
-          {/* Right CTA */}
+          {/* Right CTA + EN/Tamil Toggle */}
           <div className="hidden items-center gap-2 xl:flex">
+            <button
+              type="button"
+              onClick={() => setLocale(locale === "en" ? "ta" : "en")}
+              aria-label="Toggle language between English and Tamil"
+              className="rounded-full bg-white/10 px-3 py-1.5 text-[11px] font-semibold text-[#f5f3ee]/85 transition hover:bg-white/20"
+            >
+              {locale === "en" ? "தமிழ்" : "EN"}
+            </button>
+            <Link
+              href="/passport"
+              className="rounded-full px-3 py-1.5 text-[13px] font-medium text-[#f5f3ee]/80 transition hover:bg-white/12 hover:text-[#f5f3ee]"
+            >
+              {t.nav.passport}
+            </Link>
             <Link
               href="/plan"
               className="glass-btn-primary rounded-full px-5 py-2 text-[13.5px] font-semibold"
             >
-              Plan Trip
+              {t.nav.planTrip}
             </Link>
           </div>
 

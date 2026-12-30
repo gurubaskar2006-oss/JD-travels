@@ -60,7 +60,7 @@ export function InteractiveGlobeSection() {
     <section
       id="globe"
       aria-label="Interactive 3D Geographic Travel Atlas"
-      className="relative overflow-hidden py-24 sm:py-32"
+      className="relative scroll-mt-24 overflow-hidden py-24 sm:py-32"
     >
       <div
         aria-hidden="true"
@@ -112,8 +112,8 @@ export function InteractiveGlobeSection() {
           </div>
         </motion.div>
 
-        {/* ISOLATED GLOBE STAGE (No bottom selector overlapping the Earth!) */}
-        <div className="glass relative isolate mt-8 h-[460px] w-full overflow-hidden rounded-[32px] sm:h-[580px] lg:h-[640px]">
+        {/* ISOLATED GLOBE STAGE (Compact & unobstructed on mobile!) */}
+        <div className="glass relative isolate mt-8 h-[350px] w-full overflow-hidden rounded-[28px] sm:h-[520px] lg:h-[620px] lg:rounded-[32px]">
           {/* Layer z-0: WebGL Canvas */}
           <div className="absolute inset-0 z-0">
             {mounted && hasWebGL ? (
@@ -239,7 +239,7 @@ export function InteractiveGlobeSection() {
             })}
           </div>
 
-          {/* Layer z-20: Compact Floating Route Preview (Top-Left) */}
+          {/* Layer z-20: Desktop-only Compact Floating Route Preview (Top-Left) */}
           <AnimatePresence mode="wait">
             <motion.div
               key={`${origin.id}-${selected.id}`}
@@ -247,7 +247,7 @@ export function InteractiveGlobeSection() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: 6 }}
               transition={{ duration: 0.25 }}
-              className="glass-strong absolute left-3.5 top-3.5 z-20 w-[235px] overflow-hidden rounded-[20px] p-2.5 sm:left-5 sm:top-5 sm:w-[270px] sm:p-3"
+              className="glass-strong absolute left-5 top-5 z-20 hidden w-[265px] overflow-hidden rounded-[20px] p-3 lg:block"
             >
               <div className="relative aspect-[16/9] w-full overflow-hidden rounded-[12px]">
                 <Image
@@ -321,6 +321,37 @@ export function InteractiveGlobeSection() {
               <RotateCcw className="h-3.5 w-3.5" />
             </button>
           </div>
+        </div>
+
+        {/* Mobile/Tablet Route Preview Card BELOW the Globe (Zero Obstruction!) */}
+        <div className="glass-strong mt-4 flex items-center justify-between gap-3 rounded-[22px] p-3.5 lg:hidden">
+          <div className="flex min-w-0 items-center gap-3">
+            <div className="relative h-14 w-16 shrink-0 overflow-hidden rounded-[12px]">
+              <Image
+                src={selected.image}
+                alt={selected.destinationName}
+                fill
+                sizes="64px"
+                className="object-cover"
+              />
+            </div>
+            <div className="min-w-0">
+              <p className="truncate text-[11px] font-medium text-[#c9b89a]">
+                {origin.name} → {selected.label}
+              </p>
+              <h3 className="truncate text-base font-semibold text-[#f5f3ee]">
+                {selected.destinationName}
+              </h3>
+              <p className="text-[11px] text-[#b8c9cc]/78">{selected.durationLabel}</p>
+            </div>
+          </div>
+          <Link
+            href={`/destinations/${selected.destinationSlug}`}
+            className="glass-btn-primary inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full"
+            aria-label={`Open ${selected.destinationName}`}
+          >
+            <ArrowUpRight className="h-4 w-4" />
+          </Link>
         </div>
 
         {/* CLEAN SEPARATED JOURNEY SELECTOR BELOW THE GLOBE (Zero Overlap!) */}

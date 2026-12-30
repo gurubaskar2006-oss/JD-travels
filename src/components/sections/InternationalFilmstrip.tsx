@@ -23,7 +23,7 @@ export function InternationalFilmstrip() {
     <section
       id="international"
       aria-label="International destinations"
-      className="relative overflow-hidden py-24 sm:py-32"
+      className="relative scroll-mt-24 overflow-hidden py-24 sm:py-32"
     >
       <div className="mx-auto max-w-[1520px] px-5 sm:px-8 lg:px-12">
         <div className="flex flex-col items-start justify-between gap-6 sm:flex-row sm:items-end">

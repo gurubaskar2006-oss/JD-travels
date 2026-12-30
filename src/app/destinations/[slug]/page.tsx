@@ -14,6 +14,7 @@ import {
   getRelatedDestinations,
 } from "@/data/destinations";
 import { CinematicItinerary } from "@/components/itinerary/CinematicItinerary";
+import { SOUTH_INDIA_CULTURE } from "@/data/cultureStories";
 
 export function generateStaticParams() {
   return DESTINATIONS.map((d) => ({ slug: d.slug }));
@@ -43,6 +44,7 @@ export default async function DestinationDetailPage({
   if (!dest) notFound();
 
   const related = getRelatedDestinations(dest, 3);
+  const culture = SOUTH_INDIA_CULTURE[dest.stateOrCountry];
 
   return (
     <article className="min-h-screen">
@@ -129,6 +131,38 @@ export default async function DestinationDetailPage({
               days={dest.itinerary}
               images={dest.galleryImages}
             />
+
+            {/* Local Culture & Storytelling (South India) */}
+            {culture && (
+              <div className="glass-strong glass-forest rounded-[28px] p-6 sm:p-8 space-y-5">
+                <div>
+                  <p className="text-xs font-medium tracking-[0.16em] text-[#c9b89a]">
+                    LOCAL CULTURE &amp; HERITAGE
+                  </p>
+                  <h2 className="mt-1 text-2xl font-semibold text-[#f5f3ee]">
+                    Experiencing {culture.state}
+                  </h2>
+                </div>
+                <div className="grid gap-4 sm:grid-cols-2 text-sm">
+                  <div className="rounded-2xl bg-[#101820]/45 p-4">
+                    <p className="text-xs font-semibold text-[#c9b89a]">Cuisine</p>
+                    <p className="mt-1 text-[#f5f3ee]/82">{culture.food}</p>
+                  </div>
+                  <div className="rounded-2xl bg-[#101820]/45 p-4">
+                    <p className="text-xs font-semibold text-[#c9b89a]">Traditions &amp; Arts</p>
+                    <p className="mt-1 text-[#f5f3ee]/82">{culture.tradition}</p>
+                  </div>
+                  <div className="rounded-2xl bg-[#101820]/45 p-4">
+                    <p className="text-xs font-semibold text-[#c9b89a]">Architecture</p>
+                    <p className="mt-1 text-[#f5f3ee]/82">{culture.architecture}</p>
+                  </div>
+                  <div className="rounded-2xl bg-[#101820]/45 p-4">
+                    <p className="text-xs font-semibold text-[#c9b89a]">Crafts &amp; Wellness</p>
+                    <p className="mt-1 text-[#f5f3ee]/82">{culture.wellnessOrCraft}</p>
+                  </div>
+                </div>
+              </div>
+            )}
 
             {/* Moodboard Gallery */}
             <div className="grid gap-4 sm:grid-cols-3">

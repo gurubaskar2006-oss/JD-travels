@@ -19,7 +19,7 @@ export function ContactSection() {
     <section
       id="contact"
       aria-label="Contact JD Tours and Travels"
-      className="relative px-5 py-24 sm:px-8 sm:py-32 lg:px-12"
+      className="relative scroll-mt-24 px-5 py-24 sm:px-8 sm:py-32 lg:px-12"
     >
       <div className="mx-auto max-w-[1440px]">
         <div className="grid gap-8 lg:grid-cols-12">
